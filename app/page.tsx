@@ -6,46 +6,54 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import DonorApplyForm from "@/components/donor-apply-form"
+import Image from "next/image"
 
 function Hero() {
   return (
-    <section className="flex flex-col items-start gap-5 py-10 md:py-16">
-      {/* <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
-        Trusted, transparent sponsorship
-      </span> */}
-      <h1 className="text-balance text-4xl font-semibold leading-tight md:text-6xl">
-        Sponsor an orphan in Gaza with dignity and clarity
-      </h1>
-      <p className="text-pretty text-muted-foreground md:text-lg">
-        Pakistani families can virtually adopt a child in Gaza with a monthly pledge of PKR 30,000 or more. Maintain
-        direct contact with the child’s guardian via WhatsApp video calls to ensure full transparency.
-      </p>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <Button asChild>
-          <Link href="#apply">Apply to Sponsor</Link>
-        </Button>
-        <Button asChild variant="secondary">
-          <Link href="#how-it-works">How it works</Link>
-        </Button>
-      </div>
-      <div className="mt-6 grid w-full grid-cols-1 gap-4 md:grid-cols-3">
-        <img
+
+    <section className="grid grid-cols-1 items-center gap-10 py-12 md:grid-cols-2 md:py-20">
+      {/* Left side text */}
+      <div className="flex flex-col items-start gap-6">
+
+        <h1 className="bg-black bg-clip-text text-4xl font-extrabold leading-tight text-transparent md:text-6xl">
+          Sponsor an orphan in Gaza with dignity and clarity
+        </h1>
+
+        <p className="max-w-xl text-pretty text-muted-foreground md:text-lg">
+          Pakistani families can virtually adopt a child in Gaza with a monthly
+          pledge of{" "}
+          <span className="font-semibold text-emerald-700">PKR 30,000</span> or
+          more. Maintain direct contact with the child’s guardian via{" "}
+          <span className="font-semibold text-green-600">WhatsApp video calls</span>{" "}
+          for full transparency and trust.
+        </p>
+
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <Button asChild className="bg-emerald-600 hover:bg-emerald-700 transition-transform hover:scale-105 shadow-md">
+            <Link href="#apply">Apply to Sponsor</Link>
+          </Button>
+          <Button
+            asChild
+            variant="secondary"
+            className="hover:border-emerald-600 hover:text-emerald-700 transition-colors"
+          >
+            <Link href="#how-it-works">How it works</Link>
+          </Button>
+        </div>
+
+      </div> 
+      {/* Right side large image */}
+      <div className="relative w-full max-w-lg h-[350px] md:h-[450px]">
+        <Image 
           src="/gaza-community-support-scene.png"
-          alt="Community support scene in Gaza"
-          className="h-44 w-full rounded-lg object-cover md:h-56"
+          alt="Community support scene in Gaza" 
+          fill className="rounded-xl object-cover shadow-lg transition-transform hover:scale-105" 
+          priority 
         />
-        <img
-          src="/child-and-mother.png"
-          alt="Guardian and child at home"
-          className="h-44 w-full rounded-lg object-cover md:h-56"
-        />
-        <img
-          src="/whatsapp-video-call-illustration.jpg"
-          alt="WhatsApp video call verification"
-          className="h-44 w-full rounded-lg object-cover md:h-56"
-        />
-      </div>
+        </div>
     </section>
+
+
   )
 }
 
